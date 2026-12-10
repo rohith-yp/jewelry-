@@ -65,25 +65,36 @@ import goldChainImage from "@/assets/gold_chain.jpg";
 import templeEarringsImage from "@/assets/temple_earrings.jpg";
 import officialLogoMark from "@/assets/official_logo_mark_transparent.png";
 
-export const BOHRAS_WHATSAPP_NUMBER = "919035733003";
+export const BOHRAS_WHATSAPP_NUMBER = "919886145343";
 export const BOHRAS_CONTACT_PHONE_DISPLAY = "+91 90357 33003";
 export const BOHRAS_TEL_HREF = "tel:+919035733003";
 export const BOHRAS_CONTACT_EMAIL = "heerabohrasjewellery@gmail.com";
 
-export function buildDesignWhatsAppUrl(designName: string, categoryName: string): string {
+export function buildDesignWhatsAppUrl(
+  designName: string,
+  categoryName: string,
+  description?: string | null,
+): string {
+  const trimmedDescription = description?.trim();
   const lines = [
     "Hello, I am interested in the jewellery design:",
     `Design: ${designName}`,
     `Category: ${categoryName}`,
+    ...(trimmedDescription ? [`Description: ${trimmedDescription}`] : []),
     "",
     "Could you please share more details about this design?",
   ];
   return `https://wa.me/${BOHRAS_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 
-export function buildSetWhatsAppUrl(setName: string): string {
+export function buildSetWhatsAppUrl(
+  setName: string,
+  description?: string | null,
+): string {
+  const trimmedDescription = description?.trim();
   const lines = [
     `Hello, I am interested in the jewellery set: ${setName}.`,
+    ...(trimmedDescription ? [`Description: ${trimmedDescription}`] : []),
     "",
     "Could you please share more details about this collection?",
   ];
@@ -1923,7 +1934,7 @@ export function CollectionsPage({ showcase }: { showcase?: PublicShowcaseRespons
                 </a>
                 <a
                   href={`https://wa.me/${BOHRAS_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                    `Hi Bohra's Jewellery, I would like to enquire about ${activeProduct.name} (${activeProduct.purity}, ${activeProduct.weight}) from your collection.`
+                    `Hi Bohra's Jewellery, I would like to enquire about ${activeProduct.name} (${activeProduct.purity}, ${activeProduct.weight}) from your collection.${activeProduct.description ? `\nDescription: ${activeProduct.description}` : ""}`
                   )}`}
                   target="_blank"
                   rel="noreferrer"
@@ -2329,7 +2340,7 @@ function CategoryProductShowcase({
 
           <div className="atelier-stage-actions">
             <a
-              href={buildDesignWhatsAppUrl(activePhoto.designName, activePhoto.categoryName)}
+              href={buildDesignWhatsAppUrl(activePhoto.designName, activePhoto.categoryName, photoDescription)}
               target="_blank"
               rel="noreferrer"
               className="atelier-whatsapp-btn atelier-whatsapp-btn-extended"
@@ -2449,8 +2460,8 @@ function SingleSetShowcase({ set }: { set: PublicJewellerySet }) {
     set.description.trim().toLowerCase() !== activeSlide.description.trim().toLowerCase();
 
   const whatsappHref = activeSlide.isCover
-    ? buildSetWhatsAppUrl(set.name)
-    : buildDesignWhatsAppUrl(activeSlide.title, set.name);
+    ? buildSetWhatsAppUrl(set.name, activeSlide.description || set.shortDescription)
+    : buildDesignWhatsAppUrl(activeSlide.title, set.name, activeSlide.description);
 
   return (
     <div className="atelier-category-showcase-wrap">
@@ -3397,7 +3408,7 @@ export function SetDetailPage({ detail }: { detail: PublicSetDetailResponse }) {
 
             <div className="set-hero-actions">
               <a
-                href={buildSetWhatsAppUrl(set.name)}
+                href={buildSetWhatsAppUrl(set.name, set.description || set.shortDescription)}
                 target="_blank"
                 rel="noreferrer"
                 className="atelier-whatsapp-btn atelier-whatsapp-btn-extended"
@@ -3465,7 +3476,7 @@ export function SetDetailPage({ detail }: { detail: PublicSetDetailResponse }) {
                         <span>{t("inspectPieceBtn")}</span>
                       </button>
                       <a
-                        href={buildDesignWhatsAppUrl(item.designName, item.categoryName)}
+                        href={buildDesignWhatsAppUrl(item.designName, item.categoryName, item.description)}
                         target="_blank"
                         rel="noreferrer"
                         className="set-item-wa-btn"
@@ -3556,7 +3567,7 @@ export function SetDetailPage({ detail }: { detail: PublicSetDetailResponse }) {
                   <span>{t("quickViewDirectCall")}</span>
                 </a>
                 <a
-                  href={buildDesignWhatsAppUrl(inspectItem.designName, inspectItem.categoryName)}
+                  href={buildDesignWhatsAppUrl(inspectItem.designName, inspectItem.categoryName, inspectItem.description)}
                   target="_blank"
                   rel="noreferrer"
                   className="quickview-action-btn quickview-whatsapp-btn"
