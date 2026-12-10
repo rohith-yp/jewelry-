@@ -1,22 +1,33 @@
 import "./lib/error-capture";
 
+import {
+  createServerEntry,
+  createStartHandler,
+  defaultStreamHandler,
+  handleStartError,
+  type RequestOptions,
+} from "@tanstack/react-start/server";
+import { isClientDisconnectError } from "./lib/client-abort";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 
-type ServerEntry = {
-  fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
-};
+const startFetch = createStartHandler(defaultStreamHandler);
 
-let serverEntryPromise: Promise<ServerEntry> | undefined;
-
-async function getServerEntry(): Promise<ServerEntry> {
-  if (!serverEntryPromise) {
-    serverEntryPromise = import("@tanstack/react-start/server-entry").then(
-      (m) => (m.default ?? m) as ServerEntry,
-    );
-  }
-  return serverEntryPromise;
-}
+const startServerEntry = createServerEntry({
+  async fetch(request, requestOpts) {
+    try {
+      return await startFetch(request, requestOpts);
+    } catch (error) {
+      if (isClientDisconnectError(error, request)) {
+        return new Response(null, {
+          status: 499,
+          statusText: "Client Closed Request",
+        });
+      }
+      return handleStartError(error);
+    }
+  },
+});
 
 // h3 swallows in-handler throws into a normal 500 Response with body
 // {"unhandled":true,"message":"HTTPError"} — try/catch alone never fires for those.
@@ -45,12 +56,20 @@ function isH3SwallowedErrorBody(body: string): boolean {
 }
 
 export default {
-  async fetch(request: Request, env: unknown, ctx: unknown) {
+  async fetch(request: Request, env: unknown, _ctx: unknown) {
     try {
-      const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
+      const response = await startServerEntry.fetch(
+        request,
+        env as RequestOptions<unknown>,
+      );
       return await normalizeCatastrophicSsrResponse(response);
     } catch (error) {
+      if (isClientDisconnectError(error, request)) {
+        return new Response(null, {
+          status: 499,
+          statusText: "Client Closed Request",
+        });
+      }
       console.error(error);
       return new Response(renderErrorPage(), {
         status: 500,
