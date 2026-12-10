@@ -68,6 +68,8 @@ import officialLogoMark from "@/assets/official_logo_mark_transparent.png";
 export const BOHRAS_WHATSAPP_NUMBER = "919886145343";
 export const BOHRAS_CONTACT_PHONE_DISPLAY = "+91 90357 33003";
 export const BOHRAS_TEL_HREF = "tel:+919035733003";
+export const BOHRAS_SECONDARY_PHONE_DISPLAY = "+91 98861 45343";
+export const BOHRAS_SECONDARY_TEL_HREF = "tel:+919886145343";
 export const BOHRAS_CONTACT_EMAIL = "heerabohrasjewellery@gmail.com";
 
 export function buildDesignWhatsAppUrl(
@@ -3706,7 +3708,11 @@ export function ContactPage() {
             </a>
           </ContactLine>
           <ContactLine icon={<Phone />} label={t("directHelpline")}>
-            <a href={BOHRAS_TEL_HREF} className="contact-link">{BOHRAS_CONTACT_PHONE_DISPLAY}</a>
+            <span className="contact-phone-pair">
+              <a href={BOHRAS_TEL_HREF} className="contact-link">{BOHRAS_CONTACT_PHONE_DISPLAY}</a>
+              <span className="contact-phone-sep" aria-hidden="true">/</span>
+              <a href={BOHRAS_SECONDARY_TEL_HREF} className="contact-link">{BOHRAS_SECONDARY_PHONE_DISPLAY}</a>
+            </span>
           </ContactLine>
           <ContactLine icon={<Mail />} label={t("emailConcierge")}>
             <a href={`mailto:${BOHRAS_CONTACT_EMAIL}`} className="contact-link">{BOHRAS_CONTACT_EMAIL}</a>

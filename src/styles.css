@@ -3206,6 +3206,19 @@
   text-decoration: underline;
 }
 
+.contact-phone-pair {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.contact-phone-sep {
+  color: rgba(223, 186, 83, 0.72);
+  font-weight: 500;
+  font-size: 14px;
+}
+
 .showroom-directions-btn {
   width: 100%;
   box-sizing: border-box;
