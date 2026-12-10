@@ -13,8 +13,8 @@ export default defineConfig({
     },
   },
   nitro: {
-    // Automatically target Vercel Build Output API v3 when deploying to Vercel
-    preset: process.env.VERCEL ? "vercel" : process.env.NITRO_PRESET || undefined,
+    // Default to Vercel Build Output API v3, while respecting explicit NITRO_PRESET override
+    preset: process.env["NITRO_PRESET"] || "vercel",
   },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).

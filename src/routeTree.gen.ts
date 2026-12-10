@@ -13,6 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CollectionsRouteImport } from './routes/collections'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminPramodOwnerPortalRouteImport } from './routes/admin.pramod-owner-portal'
+import { Route as SetsSetSlugRouteImport } from './routes/sets.$setSlug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +37,39 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminPramodOwnerPortalRoute = AdminPramodOwnerPortalRouteImport.update({
+  id: '/admin/pramod-owner-portal',
+  path: '/admin/pramod-owner-portal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SetsSetSlugRoute = SetsSetSlugRouteImport.update({
+  id: '/sets/$setSlug',
+  path: '/sets/$setSlug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
+  '/admin/pramod-owner-portal': typeof AdminPramodOwnerPortalRoute
+  '/sets/$setSlug': typeof SetsSetSlugRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
+  '/admin/pramod-owner-portal': typeof AdminPramodOwnerPortalRoute
+  '/sets/$setSlug': typeof SetsSetSlugRoute
+  '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +77,38 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
+  '/admin/pramod-owner-portal': typeof AdminPramodOwnerPortalRoute
+  '/sets/$setSlug': typeof SetsSetSlugRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/collections' | '/contact'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/collections'
+    | '/contact'
+    | '/admin/pramod-owner-portal'
+    | '/sets/$setSlug'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/collections' | '/contact'
-  id: '__root__' | '/' | '/about' | '/collections' | '/contact'
+  to:
+    | '/'
+    | '/about'
+    | '/collections'
+    | '/contact'
+    | '/admin/pramod-owner-portal'
+    | '/sets/$setSlug'
+    | '/admin'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/collections'
+    | '/contact'
+    | '/admin/pramod-owner-portal'
+    | '/sets/$setSlug'
+    | '/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +116,9 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   CollectionsRoute: typeof CollectionsRoute
   ContactRoute: typeof ContactRoute
+  AdminPramodOwnerPortalRoute: typeof AdminPramodOwnerPortalRoute
+  SetsSetSlugRoute: typeof SetsSetSlugRoute
+  AdminIndexRoute: typeof AdminIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +151,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/pramod-owner-portal': {
+      id: '/admin/pramod-owner-portal'
+      path: '/admin/pramod-owner-portal'
+      fullPath: '/admin/pramod-owner-portal'
+      preLoaderRoute: typeof AdminPramodOwnerPortalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sets/$setSlug': {
+      id: '/sets/$setSlug'
+      path: '/sets/$setSlug'
+      fullPath: '/sets/$setSlug'
+      preLoaderRoute: typeof SetsSetSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +180,9 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   CollectionsRoute: CollectionsRoute,
   ContactRoute: ContactRoute,
+  AdminPramodOwnerPortalRoute: AdminPramodOwnerPortalRoute,
+  SetsSetSlugRoute: SetsSetSlugRoute,
+  AdminIndexRoute: AdminIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,11 +1,18 @@
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
+import { isClientDisconnectError } from "./lib/client-abort";
 import { renderErrorPage } from "./lib/error-page";
 
-const errorMiddleware = createMiddleware().server(async ({ next }) => {
+const errorMiddleware = createMiddleware().server(async ({ request, next }) => {
   try {
     return await next();
   } catch (error) {
+    if (isClientDisconnectError(error, request)) {
+      return new Response(null, {
+        status: 499,
+        statusText: "Client Closed Request",
+      });
+    }
     if (error != null && typeof error === "object" && "statusCode" in error) {
       throw error;
     }
